@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termin buchen – B&amp;B Barber</title>
+  <meta name="description" content="Jetzt online einen Termin bei B&amp;B Barber in Speyer anfragen: Leistung, Tag und Uhrzeit wählen – wir bestätigen schnell per Telefon oder E-Mail.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://bnb-barber.de/termin.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="termin">
+  <div data-include="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="ceiling ceiling-soft" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Online-Terminbuchung</span>
+        <h1 class="reveal" style="--d:.08s">Termin <span class="text-accent">buchen</span></h1>
+        <p class="reveal" style="--d:.16s">Leistung, Wunschtag und Uhrzeit auswählen, Kontaktdaten eintragen – fertig. Wir bestätigen deinen Termin so schnell wie möglich.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:70px">
+      <div class="container booking-layout">
+        <div class="card booking-card reveal">
+          <form id="booking-form" novalidate>
+            <div class="form-block">
+              <h2 class="form-step"><span>1</span>Leistung</h2>
+              <div class="field">
+                <label for="service">Was dürfen wir für dich tun? <span class="req">*</span></label>
+                <select id="service" name="service" required>
+                  <option value="">Leistung wählen</option>
+                </select>
+              </div>
+              <div class="service-summary" id="service-summary"></div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-step"><span>2</span>Wunschtermin</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="date">Datum <span class="req">*</span></label>
+                  <input type="date" id="date" name="date" required>
+                  <span class="field-hint" id="date-hint" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                  <label for="time">Uhrzeit <span class="req">*</span></label>
+                  <select id="time" name="time" required disabled>
+                    <option value="">Erst Datum wählen</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <h2 class="form-step"><span>3</span>Deine Daten</h2>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="name">Vor- und Nachname <span class="req">*</span></label>
+                  <input type="text" id="name" name="name" autocomplete="name" required placeholder="Max Mustermann">
+                </div>
+                <div class="field">
+                  <label for="phone">Telefon <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="0151 23456789" pattern="[0-9+\(\)\/\- ]{6,}">
+                </div>
+                <div class="field">
+                  <label for="email">E-Mail <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" required placeholder="name@beispiel.de">
+                </div>
+                <div class="field full">
+                  <label for="message">Nachricht (optional)</label>
+                  <textarea id="message" name="message" placeholder="z. B. Wunsch-Barber, besondere Wünsche oder Fragen"></textarea>
+                </div>
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="_honey">Nicht ausfüllen</label>
+                <input type="text" id="_honey" name="_honey" tabindex="-1" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <label class="check">
+                <input type="checkbox" name="privacy" required>
+                <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Terminanfrage verwendet werden. Details in der <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a>. <span class="req" style="color:var(--accent)">*</span></span>
+              </label>
+              <div class="form-alert error" id="form-alert" role="alert" hidden></div>
+              <button type="submit" class="btn btn-primary btn-lg btn-block"><i data-icon="calendar"></i>Termin anfragen</button>
+              <p class="form-note">Deine Anfrage ist erst nach unserer Bestätigung verbindlich.</p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="side-stack">
+          <div class="card reveal" style="--d:.1s">
+            <h2 class="card-title"><span class="hex-icon"><i data-icon="check"></i></span>So funktioniert's</h2>
+            <ol class="steps-mini">
+              <li>Leistung und Wunschtermin auswählen</li>
+              <li>Name, Telefon und E-Mail eintragen</li>
+              <li>Wir bestätigen dir den Termin per Telefon oder E-Mail</li>
+            </ol>
+          </div>
+          <div class="card reveal" style="--d:.15s">
+            <h2 class="card-title"><span class="hex-icon"><i data-icon="clock"></i></span>Öffnungszeiten</h2>
+            <div data-hours></div>
+          </div>
+          <div class="card reveal" style="--d:.2s">
+            <h2 class="card-title"><span class="hex-icon"><i data-icon="phone"></i></span>Lieber direkt?</h2>
+            <ul class="contact-list" style="margin-top:0">
+              <li><a href="#" data-href="tel"><i data-icon="phone"></i><span data-bind="phone"></span></a></li>
+              <li><a href="#" data-href="mail"><i data-icon="mail"></i><span data-bind="email"></span></a></li>
+              <li><a href="standort.html"><i data-icon="pin"></i><span data-bind="address"></span></a></li>
+            </ul>
+            <div class="card-actions" data-show-if="whatsapp">
+              <a href="#" data-href="whatsapp" target="_blank" rel="noopener" class="btn btn-whatsapp btn-block"><i data-icon="chat"></i>Per WhatsApp anfragen</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+</body>
+</html>

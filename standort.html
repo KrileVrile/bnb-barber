@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Standort &amp; Anfahrt – B&amp;B Barber</title>
+  <meta name="description" content="So findest du B&amp;B Barber in Speyer (Auestraße 3): Adresse, Öffnungszeiten und Route mit einem Klick in Google Maps starten.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://bnb-barber.de/standort.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="standort">
+  <div data-include="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="ceiling ceiling-soft" aria-hidden="true"></div>
+      <div class="container">
+        <span class="eyebrow reveal">Standort &amp; Anfahrt</span>
+        <h1 class="reveal" style="--d:.08s">So findest <span class="text-accent">du uns</span></h1>
+        <p class="reveal" style="--d:.16s">Ein Klick auf „Route starten“ öffnet Google Maps mit der fertigen Wegbeschreibung zu uns – du musst nur noch auf Start tippen.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:70px">
+      <div class="container location-layout">
+        <div class="card reveal">
+          <h2 class="card-title"><span class="hex-icon"><i data-icon="pin"></i></span>Adresse</h2>
+          <div class="address-block">
+            <strong>B&amp;B Barber</strong>
+            <span data-bind="street">Straße</span><br>
+            <span data-bind="zipcity">PLZ Ort</span>
+          </div>
+          <div class="open-status" data-open-status></div>
+
+          <div class="route-cta">
+            <p>Navigation direkt in Google Maps öffnen – Ziel ist schon eingetragen.</p>
+            <a href="#" data-href="route" target="_blank" rel="noopener" class="btn btn-primary btn-lg btn-block"><i data-icon="nav"></i>Route starten</a>
+            <div class="route-alt">
+              <a href="#" data-href="appleRoute" target="_blank" rel="noopener"><i data-icon="map"></i>Apple Karten</a>
+              <button type="button" data-copy-address><i data-icon="copy"></i><span data-label>Adresse kopieren</span></button>
+            </div>
+          </div>
+
+          <ul class="contact-list">
+            <li><a href="#" data-href="tel"><i data-icon="phone"></i><span data-bind="phone"></span></a></li>
+            <li><a href="#" data-href="mail"><i data-icon="mail"></i><span data-bind="email"></span></a></li>
+          </ul>
+        </div>
+
+        <div class="map-box reveal" style="--d:.1s" data-map>
+          <div class="map-consent">
+            <div>
+              <div class="pin-wrap"><div class="hex-icon"><i data-icon="pin"></i></div></div>
+              <h3>Karte anzeigen</h3>
+              <p>Beim Laden der Karte werden Daten (z.&nbsp;B. deine IP-Adresse) an Google übertragen. Mehr dazu in der <a href="datenschutz.html#maps">Datenschutzerklärung</a>.</p>
+              <button type="button" class="btn btn-ghost" data-map-load><i data-icon="map"></i>Google Maps laden</button>
+              <label class="check">
+                <input type="checkbox" data-map-remember>
+                <span>Karten künftig immer anzeigen</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" style="padding-top:90px">
+      <div class="container info-grid">
+        <div class="card reveal">
+          <h2 class="card-title"><span class="hex-icon"><i data-icon="clock"></i></span>Öffnungszeiten</h2>
+          <div data-hours></div>
+        </div>
+        <div class="card reveal" style="--d:.1s">
+          <h2 class="card-title"><span class="hex-icon"><i data-icon="calendar"></i></span>Termin vorab sichern</h2>
+          <p style="color:var(--muted);margin:0">Damit du bei uns nicht warten musst: Frag deinen Wunschtermin einfach online an. Wir bestätigen ihn dir schnell per Telefon oder E-Mail.</p>
+          <div class="card-actions">
+            <a href="termin.html" class="btn btn-primary"><i data-icon="calendar"></i>Termin buchen</a>
+            <a href="#" data-href="tel" class="btn btn-ghost"><i data-icon="phone"></i>Anrufen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-include="footer"></div>
+</body>
+</html>
