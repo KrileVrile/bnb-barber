@@ -878,6 +878,117 @@ body:not([data-page="start"]) .site-header {
   margin-left: 2px;
 }
 
+.price-item .price-na {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.price-note a {
+  color: var(--accent);
+}
+
+/* ---------- Sterne & Bewertungen ---------- */
+.stars {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpolygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26' fill='%23000'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-block;
+  width: 5.5em;
+  height: 1.1em;
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-mask: var(--star) 0 0 / 1.1em 1.1em repeat-x;
+  mask: var(--star) 0 0 / 1.1em 1.1em repeat-x;
+  vertical-align: middle;
+  flex: none;
+}
+
+.stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #fbbc04;
+}
+
+.hero-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-rating strong {
+  color: var(--text);
+}
+
+.hero-rating:hover {
+  color: var(--text);
+}
+
+.rating-card {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: left;
+}
+
+.rating-summary .stars {
+  font-size: 1.5rem;
+}
+
+.rating-summary p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.rating-score {
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+}
+
+.rating-text {
+  color: var(--muted);
+  margin: 22px auto 0;
+  max-width: 520px;
+}
+
+.rating-card .card-actions {
+  justify-content: center;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.review-card {
+  margin: 0;
+}
+
+.review-card blockquote {
+  margin: 14px 0;
+  font-size: 1.02rem;
+}
+
+.review-card figcaption {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
 .price-item p {
   margin: 0;
   color: var(--muted);

@@ -15,14 +15,25 @@ window.SITE = {
   // Geschäfts-E-Mail: hierhin gehen alle Terminanfragen
   email: "info@beispiel.de",
 
-  phone: "+49 000 0000000",
+  phone: "06232 6842663",
 
   // WhatsApp-Nummer nur Ziffern mit Ländervorwahl, z. B. "4915112345678".
   // Leer lassen = kein WhatsApp-Button.
   whatsapp: "",
 
-  // Instagram-Profil-Link, z. B. "https://instagram.com/bnb.barber" (leer = ausgeblendet)
-  instagram: "",
+  // Instagram-Profil-Link (leer = ausgeblendet)
+  instagram: "https://www.instagram.com/bb_barbershop_speyer/",
+
+  // Google-Unternehmensprofil: Bewertungsstand bitte ab und zu aktualisieren
+  google: {
+    placeId: "ChIJRW-Wj7y2l0cRDlC5fSsZ94Q",
+    rating: 4.4,
+    count: 148,
+  },
+
+  // Optionale Kundenstimmen (z. B. ausgewählte Google-Bewertungen, mit Erlaubnis
+  // der Verfasser). Format: { name: "Max M.", stars: 5, text: "…" }
+  reviews: [],
 
   address: {
     street: "Auestraße 3",
@@ -35,12 +46,12 @@ window.SITE = {
 
   // Öffnungszeiten: ["von", "bis"] oder null = geschlossen
   hours: {
-    mo: ["09:00", "19:00"],
-    di: ["09:00", "19:00"],
-    mi: ["09:00", "19:00"],
-    do: ["09:00", "19:00"],
-    fr: ["09:00", "19:00"],
-    sa: ["09:00", "16:00"],
+    mo: ["09:00", "18:00"],
+    di: ["09:00", "18:00"],
+    mi: ["09:00", "18:00"],
+    do: ["09:00", "18:00"],
+    fr: ["09:00", "18:00"],
+    sa: ["09:00", "17:00"],
     so: null,
   },
 
@@ -49,16 +60,16 @@ window.SITE = {
   // Wie viele Tage im Voraus gebucht werden kann
   bookingDaysAhead: 60,
 
-  // Leistungen & Preise (Beispielwerte – bitte anpassen)
+  // Leistungen (laut Google-Profil). price: Zahl in Euro oder null = "auf Anfrage".
+  // duration (Minuten) bestimmt die buchbaren Uhrzeiten – Schätzwerte, bitte prüfen.
   services: [
-    { id: "haarschnitt", name: "Haarschnitt", desc: "Beratung, Schnitt, Waschen & Styling", duration: 30, price: 20 },
-    { id: "fade", name: "Fade / Skin Fade", desc: "Sauberer Übergang bis auf die Haut", duration: 40, price: 25 },
-    { id: "maschine", name: "Maschinenschnitt", desc: "Eine Länge, schnell & sauber", duration: 20, price: 15 },
-    { id: "bart", name: "Bart trimmen & Konturen", desc: "In Form bringen, Linien mit der Klinge", duration: 20, price: 12 },
-    { id: "rasur", name: "Klassische Nassrasur", desc: "Mit heißem Tuch & Klinge", duration: 30, price: 15 },
-    { id: "kombi", name: "Haarschnitt + Bart", desc: "Das Komplettpaket", duration: 50, price: 30 },
-    { id: "kinder", name: "Kinderhaarschnitt", desc: "Bis 12 Jahre", duration: 25, price: 15 },
-    { id: "augenbrauen", name: "Augenbrauen", desc: "Zupfen oder Faden", duration: 10, price: 5 },
+    { id: "herren", name: "Herrenhaarschnitt", desc: "Beratung, Schnitt & Styling", duration: 30, price: null },
+    { id: "fade", name: "Fade-Schnitt", desc: "Low, Mid oder Skin Fade – sauberer Übergang", duration: 40, price: null },
+    { id: "damen", name: "Damenhaarschnitt", desc: "Schnitt & Styling", duration: 45, price: null },
+    { id: "bart", name: "Bart rasieren & stylen", desc: "Rasur, Konturen und Form", duration: 20, price: null },
+    { id: "kombi", name: "Haarschnitt + Bart", desc: "Das Komplettpaket", duration: 50, price: null },
+    { id: "augenbrauen", name: "Augenbrauen mit Faden", desc: "Zupfen in Fadentechnik", duration: 10, price: null },
+    { id: "waxing", name: "Ohren- & Nasenwaxing", desc: "Schnell und gründlich", duration: 10, price: null },
   ],
 
   // Galerie: neue Fotos in den Ordner img/galerie/ legen und hier eine Zeile ergänzen.

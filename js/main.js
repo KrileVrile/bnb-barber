@@ -40,6 +40,13 @@
     maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`,
     whatsapp: S.whatsapp ? `https://wa.me/${S.whatsapp.replace(/\D/g, "")}` : "",
     instagram: S.instagram || "",
+    reviewWrite: S.google?.placeId ? `https://search.google.com/local/writereview?placeid=${S.google.placeId}` : "",
+    reviewRead: S.google?.placeId ? `https://www.google.com/maps/place/?q=place_id:${S.google.placeId}` : "",
+  };
+  const priceText = (s) => (s.price == null ? "Preis auf Anfrage" : `${s.price} €`);
+  const stars = (n) => {
+    const pct = Math.max(0, Math.min(100, (n / 5) * 100));
+    return `<span class="stars" role="img" aria-label="${String(n).replace(".", ",")} von 5 Sternen"><span class="stars-fill" style="width:${pct}%"></span></span>`;
   };
   const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&z=16&hl=de&output=embed`;
 
@@ -61,6 +68,7 @@
     copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     chat: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
     shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
     award: '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
     instagram:
       '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
@@ -162,6 +170,7 @@
               <li><a href="termin.html">Termin buchen</a></li>
               <li><a href="standort.html">Standort &amp; Anfahrt</a></li>
               <li><a href="index.html#leistungen">Leistungen</a></li>
+              ${links.reviewWrite ? `<li><a href="${esc(links.reviewWrite)}" target="_blank" rel="noopener">Google-Bewertung abgeben</a></li>` : ""}
               <li><a href="impressum.html">Impressum</a></li>
               <li><a href="datenschutz.html">Datenschutz</a></li>
             </ul>
@@ -179,7 +188,7 @@
       <a href="termin.html" class="primary">${icon("calendar")}Termin</a>
     </nav>
     <div class="demo-bar" role="note">
-      <strong>Demo-Modus:</strong> In <code>js/config.js</code> stehen noch Beispieldaten (E-Mail, Telefon, Inhaber). Terminanfragen werden erst verschickt, wenn die echten Daten eingetragen sind.
+      <strong>Demo-Modus:</strong> In <code>js/config.js</code> stehen noch Beispieldaten (E-Mail, Inhaber). Terminanfragen werden erst verschickt, wenn die echten Daten eingetragen sind.
       <button type="button" aria-label="Hinweis schließen">${icon("x")}</button>
     </div>`;
 
@@ -269,10 +278,36 @@
         (s) => `
       <article class="price-item">
         <h3>${esc(s.name)} <span class="duration">${icon("clock")}${s.duration} Min</span></h3>
-        <span class="price">${s.price}<small>€</small></span>
+        ${s.price == null ? `<span class="price price-na">auf Anfrage</span>` : `<span class="price">${s.price}<small>€</small></span>`}
         <p>${esc(s.desc)}</p>
         <a class="link-arrow book-link" href="termin.html?leistung=${encodeURIComponent(s.id)}">Buchen ${icon("arrow")}</a>
       </article>`
+      )
+      .join("");
+  });
+
+  /* ---------- Google rating & reviews ---------- */
+  const g = S.google || {};
+  const ratingTxt = g.rating ? g.rating.toFixed(1).replace(".", ",") : "";
+  $$("[data-rating]").forEach((el) => {
+    if (!g.rating) return (el.hidden = true);
+    el.innerHTML =
+      el.dataset.rating === "mini"
+        ? `${stars(g.rating)}<span><strong>${ratingTxt}</strong> bei Google · ${g.count} Bewertungen</span>`
+        : `<div class="rating-score">${ratingTxt}</div>
+           <div>${stars(g.rating)}<p>${g.count} Bewertungen auf Google</p></div>`;
+  });
+  $$("[data-reviews]").forEach((el) => {
+    const list = S.reviews || [];
+    if (!list.length) return (el.hidden = true);
+    el.innerHTML = list
+      .map(
+        (r) => `
+      <figure class="card review-card">
+        ${stars(r.stars || 5)}
+        <blockquote>„${esc(r.text)}“</blockquote>
+        <figcaption>${esc(r.name)} · via Google</figcaption>
+      </figure>`
       )
       .join("");
   });
@@ -387,7 +422,7 @@
     const dateHint = $("#date-hint");
     const summary = $("#service-summary");
 
-    S.services.forEach((s) => serviceSel.add(new Option(`${s.name} – ${s.price} €`, s.id)));
+    S.services.forEach((s) => serviceSel.add(new Option(s.price == null ? s.name : `${s.name} – ${s.price} €`, s.id)));
     const pre = new URLSearchParams(location.search).get("leistung");
     if (pre && S.services.some((s) => s.id === pre)) serviceSel.value = pre;
 
@@ -402,7 +437,7 @@
     function updateSummary() {
       const s = currentService();
       summary.classList.toggle("is-visible", !!s);
-      if (s) summary.innerHTML = `<span>${esc(s.name)} · ca. ${s.duration} Min</span><strong>${s.price} €</strong>`;
+      if (s) summary.innerHTML = `<span>${esc(s.name)} · ca. ${s.duration} Min</span><strong>${priceText(s)}</strong>`;
     }
 
     function setHint(text, warn) {
@@ -485,7 +520,7 @@
         year: "numeric",
       });
       const data = {
-        Leistung: `${s.name} (${s.price} €, ca. ${s.duration} Min)`,
+        Leistung: `${s.name} (${priceText(s)}, ca. ${s.duration} Min)`,
         Datum: dateText,
         Uhrzeit: `${timeSel.value} Uhr`,
         Name: f.name.value.trim(),
