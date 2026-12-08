@@ -10,7 +10,7 @@ window.SITE = {
   domain: "https://bnb-barber.de",
 
   // Inhaber (für Impressum)
-  owner: "Vorname Nachname",
+  owner: "Deniz Sertel",
 
   // Geschäfts-E-Mail: hierhin gehen alle Terminanfragen
   email: "info@beispiel.de",
@@ -29,6 +29,9 @@ window.SITE = {
     placeId: "ChIJRW-Wj7y2l0cRDlC5fSsZ94Q",
     rating: 4.4,
     count: 148,
+    // Anzahl Bewertungen je Sternezahl: [5★, 4★, 3★, 2★, 1★]
+    breakdown: [112, 13, 5, 0, 18],
+    asOf: "08.12.2026",
   },
 
   // Optionale Kundenstimmen (z. B. ausgewählte Google-Bewertungen, mit Erlaubnis
@@ -61,15 +64,16 @@ window.SITE = {
   bookingDaysAhead: 60,
 
   // Leistungen (laut Google-Profil). price: Zahl in Euro oder null = "auf Anfrage".
-  // duration (Minuten) bestimmt die buchbaren Uhrzeiten – Schätzwerte, bitte prüfen.
+  // duration (Minuten, optional): wird angezeigt und bestimmt die letzte buchbare
+  // Uhrzeit. Ohne Angabe wird nichts angezeigt und mit slotMinutes gerechnet.
   services: [
-    { id: "herren", name: "Herrenhaarschnitt", desc: "Beratung, Schnitt & Styling", duration: 30, price: null },
-    { id: "fade", name: "Fade-Schnitt", desc: "Low, Mid oder Skin Fade – sauberer Übergang", duration: 40, price: null },
-    { id: "damen", name: "Damenhaarschnitt", desc: "Schnitt & Styling", duration: 45, price: null },
-    { id: "bart", name: "Bart rasieren & stylen", desc: "Rasur, Konturen und Form", duration: 20, price: null },
-    { id: "kombi", name: "Haarschnitt + Bart", desc: "Das Komplettpaket", duration: 50, price: null },
-    { id: "augenbrauen", name: "Augenbrauen mit Faden", desc: "Zupfen in Fadentechnik", duration: 10, price: null },
-    { id: "waxing", name: "Ohren- & Nasenwaxing", desc: "Schnell und gründlich", duration: 10, price: null },
+    { id: "herren", name: "Herrenhaarschnitt", desc: "Beratung, Schnitt & Styling", price: null },
+    { id: "fade", name: "Fade-Schnitt", desc: "Low, Mid oder Skin Fade – sauberer Übergang", price: null },
+    { id: "damen", name: "Damenhaarschnitt", desc: "Schnitt & Styling", price: null },
+    { id: "bart", name: "Bart rasieren & stylen", desc: "Rasur, Konturen und Form", price: null },
+    { id: "kombi", name: "Haarschnitt + Bart", desc: "Das Komplettpaket", price: null },
+    { id: "augenbrauen", name: "Augenbrauen mit Faden", desc: "Zupfen in Fadentechnik", price: null },
+    { id: "waxing", name: "Ohren- & Nasenwaxing", desc: "Schnell und gründlich", price: null },
   ],
 
   // Galerie: neue Fotos in den Ordner img/galerie/ legen und hier eine Zeile ergänzen.

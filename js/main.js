@@ -188,7 +188,7 @@
       <a href="termin.html" class="primary">${icon("calendar")}Termin</a>
     </nav>
     <div class="demo-bar" role="note">
-      <strong>Demo-Modus:</strong> In <code>js/config.js</code> stehen noch Beispieldaten (E-Mail, Inhaber). Terminanfragen werden erst verschickt, wenn die echten Daten eingetragen sind.
+      <strong>Demo-Modus:</strong> In <code>js/config.js</code> stehen noch Beispieldaten (Geschäfts-E-Mail). Terminanfragen werden erst verschickt, wenn die echten Daten eingetragen sind.
       <button type="button" aria-label="Hinweis schließen">${icon("x")}</button>
     </div>`;
 
@@ -277,7 +277,7 @@
       .map(
         (s) => `
       <article class="price-item">
-        <h3>${esc(s.name)} <span class="duration">${icon("clock")}${s.duration} Min</span></h3>
+        <h3>${esc(s.name)}${s.duration ? ` <span class="duration">${icon("clock")}${s.duration} Min</span>` : ""}</h3>
         ${s.price == null ? `<span class="price price-na">auf Anfrage</span>` : `<span class="price">${s.price}<small>€</small></span>`}
         <p>${esc(s.desc)}</p>
         <a class="link-arrow book-link" href="termin.html?leistung=${encodeURIComponent(s.id)}">Buchen ${icon("arrow")}</a>
@@ -296,6 +296,22 @@
         ? `${stars(g.rating)}<span><strong>${ratingTxt}</strong> bei Google · ${g.count} Bewertungen</span>`
         : `<div class="rating-score">${ratingTxt}</div>
            <div>${stars(g.rating)}<p>${g.count} Bewertungen auf Google</p></div>`;
+  });
+  $$("[data-rating-bars]").forEach((el) => {
+    const b = g.breakdown || [];
+    if (!b.length) return (el.hidden = true);
+    const max = Math.max(...b, 1);
+    el.innerHTML =
+      b
+        .map(
+          (n, i) => `
+      <div class="bar-row" aria-label="${5 - i} Sterne: ${n} Bewertungen">
+        <span>${5 - i} ★</span>
+        <span class="bar"><span style="width:${(n / max) * 100}%"></span></span>
+        <span>${n}</span>
+      </div>`
+        )
+        .join("") + (g.asOf ? `<p class="rating-asof">Stand: ${esc(g.asOf)}</p>` : "");
   });
   $$("[data-reviews]").forEach((el) => {
     const list = S.reviews || [];
@@ -437,7 +453,7 @@
     function updateSummary() {
       const s = currentService();
       summary.classList.toggle("is-visible", !!s);
-      if (s) summary.innerHTML = `<span>${esc(s.name)} · ca. ${s.duration} Min</span><strong>${priceText(s)}</strong>`;
+      if (s) summary.innerHTML = `<span>${esc(s.name)}${s.duration ? ` · ca. ${s.duration} Min` : ""}</span><strong>${priceText(s)}</strong>`;
     }
 
     function setHint(text, warn) {
@@ -520,7 +536,7 @@
         year: "numeric",
       });
       const data = {
-        Leistung: `${s.name} (${priceText(s)}, ca. ${s.duration} Min)`,
+        Leistung: `${s.name} (${priceText(s)}${s.duration ? `, ca. ${s.duration} Min` : ""})`,
         Datum: dateText,
         Uhrzeit: `${timeSel.value} Uhr`,
         Name: f.name.value.trim(),

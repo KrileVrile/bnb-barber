@@ -958,6 +958,60 @@ body:not([data-page="start"]) .site-header {
   color: var(--text);
 }
 
+.rating-top {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.rating-bars {
+  display: grid;
+  gap: 7px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 2.6em 1fr 2.4em;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-row span:last-child {
+  text-align: right;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fbbc04;
+}
+
+.rating-asof {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--dim);
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .rating-top {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
 .rating-text {
   color: var(--muted);
   margin: 22px auto 0;
