@@ -342,8 +342,8 @@
         items
           .map(
             (g, i) => `
-        <button class="gallery-item${i >= preview ? " is-extra" : ""}" type="button" data-index="${i}" aria-label="Bild vergrößern: ${esc(g.alt)}">
-          <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">
+        <button class="gallery-item${g.wide ? " is-wide" : ""}${i >= preview ? " is-extra" : ""}" type="button" data-index="${i}" aria-label="Bild vergrößern: ${esc(g.alt)}">
+          <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy"${g.pos ? ` style="--pos:${esc(g.pos)}"` : ""}>
         </button>`
           )
           .join("") +
