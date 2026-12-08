@@ -337,11 +337,12 @@
       $$("[data-gallery-link]").forEach((a) => (a.hidden = true));
     } else {
       const placeholders = isDemo ? Math.max(0, 6 - items.length) : 0;
+      const preview = S.galleryPreview || items.length;
       galleryEl.innerHTML =
         items
           .map(
             (g, i) => `
-        <button class="gallery-item" type="button" data-index="${i}" aria-label="Bild vergrößern: ${esc(g.alt)}">
+        <button class="gallery-item${i >= preview ? " is-extra" : ""}" type="button" data-index="${i}" aria-label="Bild vergrößern: ${esc(g.alt)}">
           <img src="${esc(g.src)}" alt="${esc(g.alt)}" loading="lazy">
         </button>`
           )
@@ -354,6 +355,16 @@
         const btn = e.target.closest(".gallery-item[data-index]");
         if (btn) openLightbox(Number(btn.dataset.index));
       });
+      if (items.length > preview) {
+        const more = document.createElement("div");
+        more.className = "gallery-more";
+        more.innerHTML = `<button type="button" class="btn btn-ghost">Alle ${items.length} Fotos ansehen</button>`;
+        galleryEl.after(more);
+        $("button", more).addEventListener("click", () => {
+          galleryEl.classList.add("show-all");
+          more.remove();
+        });
+      }
     }
   }
   if (!isDemo && S.gallery.length < 2) $$("[data-gallery-link]").forEach((a) => (a.hidden = true));

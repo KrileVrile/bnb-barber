@@ -77,8 +77,32 @@ window.SITE = {
   ],
 
   // Galerie: neue Fotos in den Ordner img/galerie/ legen und hier eine Zeile ergänzen.
+  // Die ersten "galleryPreview" Fotos sind sofort sichtbar, der Rest per "Mehr Fotos".
+  // Quelle der Fotos: eigene Uploads des Ladens im Google-Profil ("Vom Inhaber").
+  galleryPreview: 8,
   gallery: [
+    { src: "img/galerie/laden-innen.jpg", alt: "Innenansicht mit Waben-Lichtdecke, Barberstühlen und Postern" },
+    { src: "img/galerie/barber-bei-der-arbeit-1.jpg", alt: "Barber schneidet einem Kunden die Haare" },
+    { src: "img/galerie/haar-design.jpg", alt: "Rasiertes Haar-Design am Hinterkopf" },
+    { src: "img/galerie/fade-1.jpg", alt: "Kunde mit frischem Fade-Schnitt im Barberstuhl" },
+    { src: "img/galerie/bob-schnitt.jpg", alt: "Frisch geschnittener Bob" },
+    { src: "img/galerie/bart-1.jpg", alt: "Gepflegter Vollbart mit scharfen Konturen" },
+    { src: "img/galerie/laden-aussen.jpg", alt: "Außenansicht von B&B Barber in der Auestraße" },
+    { src: "img/galerie/design-schnitt.jpg", alt: "Haarschnitt mit Linien-Design" },
     { src: "img/galerie/laden-1.jpg", alt: "Innenansicht von B&B Barber mit Barberstühlen und Waben-Lichtdecke" },
+    { src: "img/galerie/b-und-b-umhang.jpg", alt: "Kunde im B&B-Umhang mit frischem Nackenschnitt" },
+    { src: "img/galerie/fade-2.jpg", alt: "Sauberer Fade-Übergang" },
+    { src: "img/galerie/schnitt-blond.jpg", alt: "Blonder Haarschnitt mit Fade" },
+    { src: "img/galerie/barber-bei-der-arbeit-2.jpg", alt: "Barber bei der Arbeit" },
+    { src: "img/galerie/bart-2.jpg", alt: "Bart frisch in Form gebracht" },
+    { src: "img/galerie/laden-arbeit.jpg", alt: "Betrieb im Laden" },
+    { src: "img/galerie/schnitt-hinten.jpg", alt: "Haarschnitt von hinten" },
+    { src: "img/galerie/barber-bei-der-arbeit-3.jpg", alt: "Haarschnitt im Barberstuhl" },
+    { src: "img/galerie/fade-3.jpg", alt: "Fade-Schnitt von der Seite" },
+    { src: "img/galerie/schnitt-styling.jpg", alt: "Fertiger Schnitt mit Styling" },
+    { src: "img/galerie/damenschnitt.jpg", alt: "Kurzer Damenhaarschnitt" },
+    { src: "img/galerie/5-jahre.jpg", alt: "Kunstwerk zum 5-jährigen Jubiläum von B&B Barber" },
+    { src: "img/galerie/ladenhund.jpg", alt: "Der Ladenhund im Barbershop" },
   ],
 
   // Für die Datenschutzerklärung: wo die Seite gehostet wird
